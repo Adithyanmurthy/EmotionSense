@@ -1,0 +1,30 @@
+__pycache__/
+.venv/
+.env
+*.pyc
+app/model/models/*.keras
+app/model/models/*.joblib
+.DS_Store
+# Python
+__pycache__/
+*.pyc
+.venv/
+.env
+.ipynb_checkpoints/
+
+# Node / misc
+node_modules/
+.DS_Store
+
+# Audio & large artifacts
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.m4a
+
+# Models / checkpoints (commit only small configs)
+models/
+checkpoints/
+runs/
+outputs/

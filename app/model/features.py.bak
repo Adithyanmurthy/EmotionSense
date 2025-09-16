@@ -1,0 +1,22 @@
+import numpy as np
+import librosa
+
+def load_audio_mono(path_or_bytes, target_sr=16000):
+    y, sr = librosa.load(path_or_bytes, sr=target_sr, mono=True)
+    return y, sr
+
+def extract_mfcc_features(y, sr, n_mfcc=40, add_deltas=True, include_chroma=True, include_mel=True):
+    mfcc = librosa.feature.mfcc(y=y, sr=sr, n_mfcc=n_mfcc)
+    feats = [mfcc]
+    if add_deltas:
+        feats.append(librosa.feature.delta(mfcc))
+        feats.append(librosa.feature.delta(mfcc, order=2))
+    if include_chroma:
+        stft = np.abs(librosa.stft(y))
+        feats.append(librosa.feature.chroma_stft(S=stft, sr=sr))
+    if include_mel:
+        mel = librosa.feature.melspectrogram(y=y, sr=sr)
+        feats.append(librosa.power_to_db(mel, ref=np.max))
+    stacked = np.vstack(feats)
+    stats = np.hstack([stacked.mean(axis=1), stacked.std(axis=1), stacked.min(axis=1), stacked.max(axis=1)])
+    return stacked.astype(np.float32), stats.astype(np.float32)

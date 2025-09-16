@@ -1,0 +1,14 @@
+
+Flask==3.0.3
+flask-cors==4.0.1
+python-dotenv==1.0.1
+joblib==1.4.2
+numpy==1.26.4
+scikit-learn==1.4.2
+librosa==0.10.1
+soundfile==0.12.1
+werkzeug==3.0.3
+
+pydub
+imageio-ffmpeg
+audioread

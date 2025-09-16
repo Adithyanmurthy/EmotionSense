@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EmotionSense — Upload & Predict</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">
+        <div><h1>EmotionSense</h1><p class="sub">Speech-based Emotion Recognition</p></div>
+      </div>
+      <nav><a href="#" id="openAbout">About</a></nav>
+    </header>
+
+    <main>
+      <section class="panel">
+        <h2>Upload Audio</h2>
+        <div class="uploader" id="dropZone">
+          <input type="file" id="fileInput" accept="audio/*">
+          <div class="uploader-inner">
+            <p><strong>Drag & drop</strong> a file here, or</p>
+            <button id="browseBtn">Browse</button>
+            <p class="hint">Accepted: .wav, .mp3, .m4a, .ogg, .webm</p>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button id="predictBtn" disabled>Predict</button>
+        </div>
+
+        <div class="progress" id="progress" hidden><div class="bar" id="bar"></div></div>
+        <audio id="player" controls></audio>
+      </section>
+
+      <section class="panel">
+        <h2>Prediction</h2>
+        <div id="result" class="result"><p class="muted">No prediction yet. Upload and click Predict.</p></div>
+      </section>
+    </main>
+
+    <footer><p>Baseline model included. Retrain with RAVDESS / TESS / EMO-DB for production.</p></footer>
+  </div>
+
+  <dialog id="about"><h3>About</h3><p>MFCC-based features + classifier. Replace model via .env.</p><form method="dialog"><button>Close</button></form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>

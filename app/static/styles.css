@@ -1,0 +1,27 @@
+*{box-sizing:border-box}
+:root{--bg:#0b1020;--panel:#0f1a33;--muted:#94a3b8;--text:#e6edf3;--primary:#6aa5ff;--accent:#22c55e;--border:#1f2a44}
+body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+.page{max-width:980px;margin:0 auto;padding:24px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{font-size:28px;background:#0a1429;border:1px solid var(--border);width:44px;height:44px;display:grid;place-items:center;border-radius:10px}
+.sub{color:var(--muted);margin-top:-6px}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--text)}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px;margin:14px 0}
+.uploader{position:relative;border:2px dashed var(--border);border-radius:12px;padding:18px;text-align:center;background:#0c172f}
+.uploader.drag{border-color:var(--primary);background:#0e213f}
+.uploader input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.uploader .hint{color:var(--muted);font-size:12px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+button{background:#1a2a4a;color:var(--text);border:1px solid var(--border);padding:10px 14px;border-radius:10px;cursor:pointer}
+button:hover{background:#21375f}
+button:disabled{opacity:.6;cursor:not-allowed}
+.progress{margin-top:10px;background:#0a1429;border-radius:10px;border:1px solid var(--border);height:10px}
+.progress .bar{height:100%;width:0;background:linear-gradient(90deg,var(--primary),#a78bfa);border-radius:9px}
+.result .row{display:flex;align-items:center;gap:10px;margin:8px 0}
+.result .label{width:120px;color:#cbd5e1}
+.result .meter{flex:1;height:10px;background:#0a1429;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.result .meter>span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#10b981)}
+.muted{color:var(--muted)}
+dialog{border:none;border-radius:12px;padding:18px;background:#0f1a33;color:var(--text);border:1px solid var(--border)}
